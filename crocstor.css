@@ -1,0 +1,218 @@
+/* =====================================================================================================
+   CHARTE GRAPHIQUE CROCSTOR (design system) — v1, 4.39
+   La référence unique pour toutes les pages, overlays OBS et futures fonctionnalités.
+   Documentation : CHARTE-GRAPHIQUE.md (racine du programme) — vitrine vivante : http://localhost:3000/charte.html
+   Règles d'or :
+     1. Jamais de couleur, taille, ombre ou durée « en dur » dans une page : toujours une variable --cs-*.
+     2. Le ROUGE est la signature Crocstor : action principale, titre, élément actif. Une seule touche rouge forte par zone.
+     3. Bleu / orange = les deux équipes Rocket League (jamais utilisés comme décoration).
+     4. Les données s'affichent tout de suite ; l'animation suit (elle ne retarde jamais un chiffre).
+   Tout est préfixé « cs- » : ce fichier peut être ajouté à une page existante sans rien casser.
+   ===================================================================================================== */
+:root {
+  /* ---- Fonds : noir et gris profonds, du plus bas au plus haut ---- */
+  --cs-bg-0: #07080b;   /* fond de page */
+  --cs-bg-1: #0d0f14;   /* bandeaux, barres */
+  --cs-bg-2: #13161d;   /* cartes */
+  --cs-bg-3: #1a1e27;   /* carte survolée, carte surélevée */
+  --cs-bg-4: #232835;   /* contrôles (boutons secondaires, champs) */
+  --cs-overlay-bg: rgba(10, 11, 15, .92); /* plaques des overlays OBS (fond transparent derrière) */
+  --cs-line: rgba(255, 255, 255, .08);
+  --cs-line-strong: rgba(255, 255, 255, .16);
+
+  /* ---- Textes (contrastes AA sur --cs-bg-2) ---- */
+  --cs-text: #eceef2;
+  --cs-text-2: #a4abb8; /* secondaire */
+  --cs-text-3: #6e7584; /* discret : légendes, heures (jamais pour une info importante) */
+  --cs-on-red: #ffffff;
+
+  /* ---- Signature : rouge Crocstor ---- */
+  --cs-red: #e3263c;      /* fonds rouges (boutons, barres actives) : texte blanc = contraste 4,6:1 */
+  --cs-red-hi: #ff4256;   /* rouge en TEXTE sur fond sombre (5,6:1) */
+  --cs-red-lo: #9e1526;   /* bouton rouge enfoncé, bordure */
+  --cs-red-soft: rgba(227, 38, 60, .14); /* fond teinté (élément actif, ligne sélectionnée) */
+  --cs-red-glow: rgba(227, 38, 60, .38); /* halo : réservé aux moments forts (record, montée de rang) */
+
+  /* ---- Sens (états, résultats) — toujours avec un signe ou un mot, jamais la couleur seule ---- */
+  --cs-win: #2fd27a;
+  --cs-loss: #ff4256;
+  --cs-warn: #f2b33d;
+  --cs-info: #8fb4ff;
+  --cs-gold: #f5c542;     /* record, rareté, trophée : rare à l'écran */
+
+  /* ---- Équipes Rocket League ---- */
+  --cs-team-blue: #2f8bff;
+  --cs-team-orange: #ff8a1f;
+
+  /* ---- Typographie ---- */
+  --cs-font-display: "Bahnschrift", "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif; /* titres, chiffres, overlays */
+  --cs-font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; /* textes, formulaires */
+  --cs-font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --cs-fs-xs: 12px;  --cs-fs-sm: 13px;  --cs-fs-md: 15px;  --cs-fs-lg: 18px;
+  --cs-fs-xl: 22px;  --cs-fs-2xl: 28px; --cs-fs-3xl: 36px; --cs-fs-4xl: 48px; --cs-fs-num: 56px;
+  --cs-fw-regular: 400; --cs-fw-bold: 700; --cs-fw-black: 800;
+  --cs-track-caps: .12em; /* espacement des titres en capitales */
+
+  /* ---- Espacements (grille de 4 px) ---- */
+  --cs-sp-1: 4px;  --cs-sp-2: 8px;  --cs-sp-3: 12px; --cs-sp-4: 16px;
+  --cs-sp-5: 20px; --cs-sp-6: 24px; --cs-sp-7: 32px; --cs-sp-8: 48px;
+
+  /* ---- Formes : coins coupés pour les cartes / plaques, petits arrondis pour les contrôles ---- */
+  --cs-r-sm: 6px; --cs-r-md: 10px; --cs-r-pill: 999px;
+  --cs-cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  --cs-cut-s: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  --cs-slant: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); /* onglets, étiquettes de broadcast */
+
+  /* ---- Profondeur : ombres sobres, halo seulement pour les moments forts ---- */
+  --cs-shadow-1: 0 1px 2px rgba(0, 0, 0, .4);
+  --cs-shadow-2: 0 6px 18px rgba(0, 0, 0, .45);
+  --cs-shadow-3: 0 18px 48px rgba(0, 0, 0, .6);
+  --cs-glow-red: 0 0 0 1px var(--cs-red), 0 0 24px var(--cs-red-glow);
+  --cs-focus: 0 0 0 2px var(--cs-bg-0), 0 0 0 4px var(--cs-red-hi);
+
+  /* ---- Mouvement (reprend les courbes d'anim.css) ---- */
+  --cs-dur-1: 120ms; /* survol, appui */
+  --cs-dur-2: 200ms; /* menus, onglets */
+  --cs-dur-3: 320ms; /* apparition de carte, modale */
+  --cs-dur-4: 520ms; /* notification, changement de stat */
+  --cs-dur-5: 900ms; /* compteur, victoire */
+  --cs-ease-out: cubic-bezier(.2, .8, .2, 1);
+  --cs-ease-in: cubic-bezier(.5, 0, .75, 0);
+  --cs-ease-spring: cubic-bezier(.2, .9, .3, 1.15);
+
+  /* ---- Empilement ---- */
+  --cs-z-menu: 100; --cs-z-modal: 200; --cs-z-toast: 300;
+}
+
+/* ===================================== Base (à utiliser sur les nouvelles pages) ===================================== */
+.cs-page { color-scheme: dark; margin: 0; background: var(--cs-bg-0); color: var(--cs-text); font-family: var(--cs-font-body); font-size: var(--cs-fs-md); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+.cs-page *, .cs-page *::before, .cs-page *::after { box-sizing: border-box; }
+.cs-overlay { margin: 0; background: transparent; overflow: hidden; color: var(--cs-text); font-family: var(--cs-font-display); font-feature-settings: "tnum" 1; }
+.cs-wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--cs-sp-4) var(--cs-sp-8); }
+.cs-num { font-family: var(--cs-font-display); font-feature-settings: "tnum" 1; font-weight: var(--cs-fw-black); letter-spacing: .01em; }
+
+/* Titres */
+.cs-h1 { margin: 0; font-family: var(--cs-font-display); font-size: var(--cs-fs-3xl); font-weight: var(--cs-fw-black); letter-spacing: .04em; text-transform: uppercase; }
+.cs-h1 em { font-style: normal; color: var(--cs-red-hi); }
+.cs-h2 { margin: 0 0 var(--cs-sp-3); display: flex; align-items: center; gap: var(--cs-sp-2); font-family: var(--cs-font-display); font-size: var(--cs-fs-md); font-weight: var(--cs-fw-bold); letter-spacing: var(--cs-track-caps); text-transform: uppercase; }
+.cs-h2::before { content: ""; width: 4px; height: 16px; background: var(--cs-red); flex: none; }
+.cs-muted { color: var(--cs-text-2); }
+.cs-small { font-size: var(--cs-fs-sm); color: var(--cs-text-3); }
+
+/* ===================================== Boutons ===================================== */
+.cs-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--cs-sp-2); min-height: 36px; padding: 0 var(--cs-sp-4);
+  font: inherit; font-family: var(--cs-font-display); font-size: var(--cs-fs-md); font-weight: var(--cs-fw-bold); letter-spacing: .04em; color: var(--cs-text);
+  background: var(--cs-bg-4); border: 1px solid var(--cs-line); border-radius: var(--cs-r-sm); cursor: pointer; user-select: none;
+  transition: background var(--cs-dur-1) var(--cs-ease-out), border-color var(--cs-dur-1), transform var(--cs-dur-1) var(--cs-ease-out), box-shadow var(--cs-dur-1); }
+.cs-btn:hover { background: #2b3141; border-color: var(--cs-line-strong); }
+.cs-btn:active { transform: translateY(1px) scale(.98); }
+.cs-btn:focus-visible { outline: none; box-shadow: var(--cs-focus); }
+.cs-btn:disabled, .cs-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
+.cs-btn--primary { background: var(--cs-red); border-color: var(--cs-red); color: var(--cs-on-red); }
+.cs-btn--primary:hover { background: #f0304a; border-color: #f0304a; }
+.cs-btn--primary:active { background: var(--cs-red-lo); }
+.cs-btn--ghost { background: transparent; border-color: var(--cs-line-strong); }
+.cs-btn--ghost:hover { background: var(--cs-bg-3); }
+.cs-btn--danger { background: transparent; color: var(--cs-red-hi); border-color: rgba(255, 66, 86, .45); }
+.cs-btn--danger:hover { background: var(--cs-red-soft); }
+.cs-btn--sm { min-height: 28px; padding: 0 var(--cs-sp-3); font-size: var(--cs-fs-sm); }
+.cs-btn--lg { min-height: 46px; padding: 0 var(--cs-sp-6); font-size: var(--cs-fs-lg); }
+
+/* ===================================== Cartes ===================================== */
+.cs-card { position: relative; min-width: 0; padding: var(--cs-sp-4); background: var(--cs-bg-2); clip-path: var(--cs-cut); }
+.cs-card--raised { background: var(--cs-bg-3); }
+.cs-card--free { clip-path: none; border-radius: var(--cs-r-md); } /* carte qui contient un menu déroulant : les coins coupés le cacheraient */
+.cs-card--accent { box-shadow: inset 3px 0 0 var(--cs-red); }
+.cs-card--link { cursor: pointer; transition: background var(--cs-dur-2) var(--cs-ease-out), transform var(--cs-dur-2) var(--cs-ease-out); }
+.cs-card--link:hover { background: var(--cs-bg-3); transform: translateY(-2px); }
+.cs-card--active { background: linear-gradient(180deg, var(--cs-red-soft), transparent 60%), var(--cs-bg-2); box-shadow: inset 0 2px 0 var(--cs-red); }
+.cs-grid { display: grid; gap: var(--cs-sp-3); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+/* ===================================== Étiquettes, pastilles, états ===================================== */
+.cs-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: var(--cs-fs-sm); font-weight: var(--cs-fw-bold); color: var(--cs-text-2); background: var(--cs-bg-4); border-radius: var(--cs-r-pill); }
+.cs-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cs-text-3); }
+.cs-chip--ok::before { background: var(--cs-win); }
+.cs-chip--warn::before { background: var(--cs-warn); }
+.cs-chip--err::before { background: var(--cs-loss); }
+.cs-chip--live { color: var(--cs-on-red); background: var(--cs-red); }
+.cs-chip--live::before { background: #fff; animation: cs-blink 1.6s ease-in-out infinite; }
+.cs-tag { display: inline-block; padding: 1px 9px; font-family: var(--cs-font-display); font-size: var(--cs-fs-xs); font-weight: var(--cs-fw-black); letter-spacing: .1em; text-transform: uppercase; color: var(--cs-text); background: var(--cs-bg-4); clip-path: var(--cs-slant); }
+.cs-tag--red { background: var(--cs-red); color: var(--cs-on-red); }
+.cs-tag--gold { background: var(--cs-gold); color: #1a1405; }
+.cs-tag--blue { background: var(--cs-team-blue); color: #fff; }
+.cs-tag--orange { background: var(--cs-team-orange); color: #1a0d02; }
+
+/* ===================================== Statistiques et variations ===================================== */
+.cs-stat { display: flex; flex-direction: column; gap: 2px; }
+.cs-stat__value { font-family: var(--cs-font-display); font-feature-settings: "tnum" 1; font-size: var(--cs-fs-3xl); font-weight: var(--cs-fw-black); line-height: 1; }
+.cs-stat__label { font-size: var(--cs-fs-xs); font-weight: var(--cs-fw-bold); letter-spacing: var(--cs-track-caps); text-transform: uppercase; color: var(--cs-text-3); }
+.cs-delta { display: inline-block; padding: 1px 8px; font-family: var(--cs-font-display); font-feature-settings: "tnum" 1; font-weight: var(--cs-fw-black); border-radius: var(--cs-r-sm); }
+.cs-delta--up { color: var(--cs-win); background: rgba(47, 210, 122, .12); }
+.cs-delta--down { color: var(--cs-loss); background: rgba(255, 66, 86, .12); }
+.cs-delta--flat { color: var(--cs-text-2); background: var(--cs-bg-4); }
+.cs-win { color: var(--cs-win); } .cs-loss { color: var(--cs-loss); }
+.cs-bar { height: 6px; background: var(--cs-bg-4); border-radius: var(--cs-r-pill); overflow: hidden; }
+.cs-bar > i { display: block; height: 100%; width: var(--cs-bar, 0%); background: var(--cs-red); border-radius: inherit; transition: width var(--cs-dur-5) var(--cs-ease-out); }
+
+/* ===================================== Contrôles de formulaire ===================================== */
+.cs-input, .cs-select { min-height: 36px; padding: 0 var(--cs-sp-3); font: inherit; color: var(--cs-text); background: var(--cs-bg-1); border: 1px solid var(--cs-line-strong); border-radius: var(--cs-r-sm); transition: border-color var(--cs-dur-1); }
+.cs-input:hover, .cs-select:hover { border-color: rgba(255, 255, 255, .28); }
+.cs-input:focus-visible, .cs-select:focus-visible { outline: none; border-color: var(--cs-red-hi); box-shadow: 0 0 0 3px var(--cs-red-soft); }
+.cs-input:disabled, .cs-select:disabled { opacity: .45; }
+.cs-label { display: flex; flex-direction: column; gap: 6px; font-size: var(--cs-fs-sm); font-weight: var(--cs-fw-bold); color: var(--cs-text-2); }
+
+/* Sélecteur segmenté (filtres : session / jour / semaine…) */
+.cs-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--cs-bg-2); border-radius: var(--cs-r-md); }
+.cs-seg > button { padding: 6px 12px; font: inherit; font-family: var(--cs-font-display); font-weight: var(--cs-fw-bold); font-size: var(--cs-fs-sm); color: var(--cs-text-2); background: none; border: 0; border-radius: 7px; cursor: pointer; transition: background var(--cs-dur-2), color var(--cs-dur-2); }
+.cs-seg > button:hover { color: var(--cs-text); background: var(--cs-bg-3); }
+.cs-seg > button[aria-pressed="true"], .cs-seg > button.on { color: var(--cs-on-red); background: var(--cs-red); }
+.cs-seg > button:focus-visible { outline: none; box-shadow: var(--cs-focus); }
+
+/* Onglets (navigation de page) */
+.cs-tabs { display: flex; gap: var(--cs-sp-1); border-bottom: 1px solid var(--cs-line); overflow-x: auto; scrollbar-width: none; }
+.cs-tabs::-webkit-scrollbar { display: none; }
+.cs-tabs > a, .cs-tabs > button { position: relative; padding: 10px 14px; font: inherit; font-family: var(--cs-font-display); font-weight: var(--cs-fw-bold); letter-spacing: .04em; color: var(--cs-text-2); text-decoration: none; background: none; border: 0; cursor: pointer; white-space: nowrap; }
+.cs-tabs > a:hover, .cs-tabs > button:hover { color: var(--cs-text); }
+.cs-tabs > [aria-current="page"], .cs-tabs > [aria-selected="true"] { color: var(--cs-text); }
+.cs-tabs > [aria-current="page"]::after, .cs-tabs > [aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; background: var(--cs-red); }
+
+/* ===================================== Menu, modale, notification ===================================== */
+.cs-menu { position: absolute; z-index: var(--cs-z-menu); min-width: 200px; padding: var(--cs-sp-1); background: var(--cs-bg-3); border: 1px solid var(--cs-line-strong); border-radius: var(--cs-r-md); box-shadow: var(--cs-shadow-3); transform-origin: top left; }
+.cs-menu > button, .cs-menu > a { display: flex; width: 100%; align-items: center; gap: var(--cs-sp-2); padding: 8px 10px; font: inherit; color: var(--cs-text); text-decoration: none; background: none; border: 0; border-radius: var(--cs-r-sm); cursor: pointer; text-align: left; }
+.cs-menu > button:hover, .cs-menu > a:hover, .cs-menu > :focus-visible { outline: none; background: var(--cs-bg-4); }
+.cs-menu > hr { height: 1px; margin: 4px 0; border: 0; background: var(--cs-line); }
+
+.cs-backdrop { position: fixed; inset: 0; z-index: var(--cs-z-modal); display: grid; place-items: center; padding: var(--cs-sp-4); background: rgba(3, 4, 6, .72); backdrop-filter: blur(3px); }
+.cs-modal { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: var(--cs-sp-6); background: var(--cs-bg-2); clip-path: var(--cs-cut); box-shadow: var(--cs-shadow-3), inset 0 2px 0 var(--cs-red); }
+.cs-modal__actions { display: flex; justify-content: flex-end; gap: var(--cs-sp-2); margin-top: var(--cs-sp-5); }
+
+.cs-toasts { position: fixed; right: var(--cs-sp-4); bottom: var(--cs-sp-4); z-index: var(--cs-z-toast); display: flex; flex-direction: column; gap: var(--cs-sp-2); pointer-events: none; }
+.cs-toast { display: flex; align-items: center; gap: var(--cs-sp-3); min-width: 260px; max-width: 380px; padding: var(--cs-sp-3) var(--cs-sp-4); background: var(--cs-bg-3); border-left: 3px solid var(--cs-text-3); clip-path: var(--cs-cut-s); box-shadow: var(--cs-shadow-2); pointer-events: auto; animation: cs-toast-in var(--cs-dur-3) var(--cs-ease-out) both; }
+.cs-toast--ok { border-left-color: var(--cs-win); } .cs-toast--err { border-left-color: var(--cs-loss); } .cs-toast--brand { border-left-color: var(--cs-red); }
+
+/* ===================================== Plaque d'overlay OBS ===================================== */
+.cs-plate { position: relative; display: inline-flex; flex-direction: column; gap: var(--cs-sp-2); padding: var(--cs-sp-3) var(--cs-sp-4); background: var(--cs-overlay-bg); clip-path: var(--cs-cut); box-shadow: inset 3px 0 0 var(--cs-red); font-family: var(--cs-font-display); font-feature-settings: "tnum" 1; }
+.cs-plate--compact { padding: var(--cs-sp-2) var(--cs-sp-3); gap: var(--cs-sp-1); }
+
+/* ===================================== Mouvements communs ===================================== */
+.cs-enter { animation: cs-up-in var(--cs-dur-3) var(--cs-ease-out) both; animation-delay: calc(var(--cs-i, 0) * 40ms); }
+.cs-pulse-win { animation: cs-pulse-win var(--cs-dur-4) var(--cs-ease-out); }
+.cs-pulse-loss { animation: cs-pulse-loss var(--cs-dur-4) var(--cs-ease-out); }
+.cs-highlight { animation: cs-highlight 1.4s var(--cs-ease-out); } /* record, montée de rang : le seul halo rouge autorisé */
+@keyframes cs-up-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes cs-toast-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes cs-pulse-win { 35% { transform: scale(1.12); color: var(--cs-win); } }
+@keyframes cs-pulse-loss { 35% { transform: scale(.92); color: var(--cs-loss); } }
+@keyframes cs-highlight { 0% { box-shadow: 0 0 0 0 var(--cs-red-glow); } 30% { box-shadow: var(--cs-glow-red); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes cs-blink { 50% { opacity: .35; } }
+
+/* Moins de mouvement : préférence du système OU réglage du programme (anim.js met data-motion sur <html>) */
+@media (prefers-reduced-motion: reduce) {
+  .cs-enter, .cs-toast { animation-name: cs-fade-in; animation-duration: var(--cs-dur-2); animation-delay: 0s; }
+  .cs-pulse-win, .cs-pulse-loss, .cs-chip--live::before { animation: none; }
+  .cs-btn:active, .cs-card--link:hover { transform: none; }
+}
+[data-motion="reduced"] .cs-enter, [data-motion="reduced"] .cs-toast { animation-name: cs-fade-in; animation-duration: var(--cs-dur-2); animation-delay: 0s; }
+[data-motion="reduced"] .cs-pulse-win, [data-motion="reduced"] .cs-pulse-loss { animation: none; }
+[data-motion="off"] [class*="cs-"] { animation: none !important; transition: none !important; }
+@keyframes cs-fade-in { from { opacity: 0; } to { opacity: 1; } }
